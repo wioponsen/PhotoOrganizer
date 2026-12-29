@@ -1,0 +1,81 @@
+{
+  "chinese-clip-vit-b16": {
+    "name": "Chinese-CLIP ViT-B/16（中文语义搜索与自动标签）",
+    "files": {
+      "model": {
+        "file": "model_quantized.onnx",
+        "url": "https://huggingface.co/Xenova/chinese-clip-vit-base-patch16/resolve/main/onnx/model_quantized.onnx",
+        "size": 190842404
+      },
+      "vocab": {
+        "file": "vocab.txt",
+        "url": "https://huggingface.co/Xenova/chinese-clip-vit-base-patch16/resolve/main/vocab.txt",
+        "size": 109540
+      }
+    },
+    "dim": 512,
+    "version": "chinese-clip-vit-b16-q8-v1",
+    "license": "Apache-2.0 (Chinese-CLIP: OFA-Sys)",
+    "note": "中文原生图文对比模型（中文 BERT 文本塔 + ViT-B/16 图像塔），零样本分类 + 图像/文本嵌入，CPU 约 130ms/张"
+  },
+  "pet-reid-dinov2": {
+    "name": "宠物个体特征 DINOv2-small（猫狗识别微调）",
+    "files": {
+      "model": {
+        "file": "model_fp16.onnx",
+        "url": "https://huggingface.co/phumiii/catscan-pet-reid-dinov2-small/resolve/main/onnx/model_fp16.onnx",
+        "size": 43971226,
+        "sha256": "4fb5ddc7c12d901aa4a4150b1e675ad1e10687e5b71ebfd3a84661357468ba42"
+      }
+    },
+    "dim": 384,
+    "version": "pet-reid-dinov2-small-fp16-v1",
+    "license": "Apache-2.0 (DINOv2: Meta; fine-tune: CatScan)",
+    "note": "384 维宠物个体嵌入（pooler_output，L2 归一化），用于宠物个体分组（猫狗为主）"
+  },
+  "face-scrfd": {
+    "name": "SCRFD 10G 人脸检测（InsightFace buffalo_l）",
+    "files": {
+      "model": {
+        "file": "det_10g.onnx",
+        "url": "https://huggingface.co/public-data/insightface/resolve/main/models/buffalo_l/det_10g.onnx",
+        "size": 16923827,
+        "sha256": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91"
+      }
+    },
+    "dim": 0,
+    "version": "scrfd-10g-v1",
+    "license": "MIT (InsightFace)",
+    "note": "检测人脸 bbox + 5 关键点（stride 8/16/32，2 anchors），比 YuNet 检出率高（DIV2K 抽样 0046: 6 vs 1）"
+  },
+  "face-arcface-r50": {
+    "name": "ArcFace R50 人脸特征嵌入（InsightFace buffalo_l）",
+    "files": {
+      "model": {
+        "file": "w600k_r50.onnx",
+        "url": "https://huggingface.co/public-data/insightface/resolve/main/models/buffalo_l/w600k_r50.onnx",
+        "size": 174383860,
+        "sha256": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43"
+      }
+    },
+    "dim": 512,
+    "version": "arcface-w600k-r50-v1",
+    "license": "MIT / InsightFace (WebFace600K pretrained, non-commercial research)",
+    "note": "512 维人脸身份嵌入（112×112 对齐人脸，RGB (x-127.5)/128），区分度与跨姿态/光照稳定性显著高于 SFace 128 维"
+  },
+  "pet-detect-rfdetr-nano": {
+    "name": "RF-DETR Nano 动物/宠物检测（COCO）",
+    "files": {
+      "model": {
+        "file": "model_fp16.onnx",
+        "url": "https://huggingface.co/onnx-community/rfdetr_nano-ONNX/resolve/main/onnx/model_fp16.onnx",
+        "size": 54356067,
+        "sha256": "6f1d349e72a484c86d419347ea1ebdc8d52da9bfa4edfe9df4d7e42bf97ad1aa"
+      }
+    },
+    "dim": 0,
+    "version": "rfdetr-nano-v1",
+    "license": "Apache-2.0 (RF-DETR: Roboflow)",
+    "note": "COCO 80 类（10 种动物，类 id 16..25），DETR 系 NMS-free；384×384 RGB ImageNet 归一化输入，输出归一化框 + 91 类 logits；Apache-2.0 可商用，替代 AGPL-3.0 的 YOLO11m"
+  }
+}
