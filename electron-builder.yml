@@ -1,0 +1,38 @@
+appId: com.photoorg.app
+productName: 本地相册
+artifactName: PhotoOrganizer-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+  buildResources: resources
+# 仅分发 Windows x64（NSIS 安装包）：裁剪非本平台的 Electron 语言包（保留 zh-CN / en-US）
+# 与原生二进制（onnxruntime-node 其它平台/架构、DirectML、better-sqlite3 其它预编译、sharp 其它平台包）
+electronLanguages:
+  - zh-CN
+  - en-US
+afterPack: scripts/after-pack.cjs
+asarUnpack:
+  - node_modules/better-sqlite3/**
+  - node_modules/sharp/**
+  - node_modules/@img/**
+  - node_modules/onnxruntime-node/**
+  - resources/**
+extraResources:
+  - from: resources/model-manifest.json
+    to: model-manifest.json
+files:
+  - out/**
+  - package.json
+  - resources/**
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: 本地相册
+# 原生模块（better-sqlite3 / sharp / onnxruntime-node）均为 N-API 预编译二进制，无需针对 Electron ABI 重建
+npmRebuild: false
